@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event♾️ Dashboard</title>
+    <link rel="stylesheet" href="styleits.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Event♾️</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#bookings" class="nav-link" data-section="bookings">Bookings</a></li>
+                <li><a href="#events" class="nav-link" data-section="events">Events</a></li>
+                <li><a href="#analytics" class="nav-link" data-section="analytics">Analytics</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1>Event♾️ Dashboard</h1>
+                    <div class="header-actions">
+                        <button class="btn btn--outline btn--sm" id="exportBtn">Export Data</button>
+                        <button class="btn btn--primary btn--sm" id="addEventBtn">Add Event</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-1);">📊</div>
+                        <div class="metric-content">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-2);">💰</div>
+                        <div class="metric-content">
+                            <h3 id="totalRevenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-3);">🎯</div>
+                        <div class="metric-content">
+                            <h3 id="activeEvents">0</h3>
+                            <p>Active Events</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-4);">🔥</div>
+                        <div class="metric-content">
+                            <h3 id="newRegistrations">0</h3>
+                            <p>New This Month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Booking Trends</h3>
+                        </div>
+                        <canvas id="bookingTrendsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Event Types</h3>
+                        </div>
+                        <canvas id="eventTypesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <div class="section-header">
+                        <h3>Recent Bookings</h3>
+                        <button class="btn btn--outline btn--sm" id="viewAllBookings">View All</button>
+                    </div>
+                    <div class="activity-list" id="recentBookingsList">
+                        <!-- Recent bookings will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings-section" class="content-section">
+                <div class="section-header">
+                    <h2>All Bookings</h2>
+                    <div class="search-filters">
+                        <input type="text" id="searchBookings" placeholder="Search bookings..." class="search-input">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="bookingsTable">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>People</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Booking rows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events-section" class="content-section">
+                <div class="section-header">
+                    <h2>Event Management</h2>
+                    <button class="btn btn--primary" id="addNewEventBtn">Add New Event</button>
+                </div>
+
+                <div class="events-grid" id="eventsGrid">
+                    <!-- Event cards will be populated here -->
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <div class="section-header">
+                    <h2>Analytics & Insights</h2>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>Revenue Trends</h3>
+                        </div>
+                        <canvas id="revenueTrendsChart"></canvas>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <h4>Average Booking Value</h4>
+                            <span class="stat-value" id="avgBookingValue">₹0</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>Most Popular Event Type</h4>
+                            <span class="stat-value" id="popularEventType">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>Peak Booking Month</h4>
+                            <span class="stat-value" id="peakMonth">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Add Event -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Event</h3>
+                <span class="close" id="closeAddEventModal">&times;</span>
+            </div>
+            <form id="addEventForm" class="form">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" name="eventName" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Event Type</label>
+                    <select id="eventType" name="eventType" required>
+                        <option value="">Select Type</option>
+                        <option value="Corporate">Corporate</option>
+                        <option value="Private">Private</option>
+                        <option value="Entertainment">Entertainment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" name="eventLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventCapacity">Capacity</label>
+                    <input type="number" id="eventCapacity" name="eventCapacity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventPrice">Event Price0 (₹)</label>
+                    <input type="number" id="eventPrice" name="eventPrice" min="0" step="0.01" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="cancelAddEvent">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Booking Details -->
+    <div id="bookingDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Booking Details</h3>
+                <span class="close" id="closeBookingDetailsModal">&times;</span>
+            </div>
+            <div id="bookingDetailsContent" class="booking-details">
+                <!-- Booking details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

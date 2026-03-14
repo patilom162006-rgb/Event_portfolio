@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Management Portal Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: #fff;
+      padding: 32px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      width: 320px;
+    }
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #333;
+    }
+    .login-container form {
+      display: flex;
+      flex-direction: column;
+    }
+    .login-container label {
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: bold;
+    }
+    .login-container input[type="email"],
+    .login-container input[type="password"] {
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .login-container input[type="submit"] {
+      background: #2b7cff;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .login-container input[type="submit"]:hover {
+      background: #195fc7;
+    }
+    .login-container input[type="submit"]:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .login-container .register-link {
+      text-align: center;
+      margin-top: 16px;
+      color: #2b7cff;
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      cursor: pointer;
+    }
+    .login-container .register-link:hover {
+      text-decoration: underline;
+    }
+    .error-message {
+      color: #dc3545;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .success-message {
+      color: #28a745;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .loading {
+      text-align: center;
+      color: #666;
+      margin-bottom: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Event Portal Login</h2>
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+    <div id="loading" class="loading">Logging in...</div>
+    <form id="loginForm" autocomplete="off">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="Enter your email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Enter your password">
+
+      <input type="submit" value="Login" id="submitBtn">
+    </form>
+    <a class="register-link" href="sign.html">New user? Create an account</a>
+    <a class="register-link" href="index.html" style="margin-top: 10px;">Back to Home</a>
+  </div>
+
+  <!-- Include API helper -->
+  <script src="assets/js/api.js"></script>
+  
+  <script>
+    // Check if already logged in
+    if (isAuthenticated()) {
+      window.location.href = 'its.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const submitBtn = document.getElementById('submitBtn');
+      const errorDiv = document.getElementById('errorMessage');
+      const successDiv = document.getElementById('successMessage');
+      const loadingDiv = document.getElementById('loading');
+
+      // Clear previous messages
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+      
+      // Disable button during login
+      submitBtn.disabled = true;
+      submitBtn.value = 'Logging in...';
+      loadingDiv.style.display = 'block';
+
+      try {
+        const result = await API.login(email, password);
+        
+        if (result.success) {
+          // Save auth data
+          saveAuthData(result.token, result.user);
+          
+          successDiv.textContent = 'Login successful! Redirecting...';
+          successDiv.style.display = 'block';
+          
+          setTimeout(() => {
+            window.location.href = 'its.html';
+          }, 1000);
+        }
+      } catch (error) {
+        errorDiv.textContent = error.message || 'Invalid email or password';
+        errorDiv.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.value = 'Login';
+      } finally {
+        loadingDiv.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
+

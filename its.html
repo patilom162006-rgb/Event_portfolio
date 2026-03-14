@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Event∞</title>
+  <link rel="stylesheet" href="styleits.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      border-radius: 15px;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .user-name {
+      font-weight: 600;
+      color: #333;
+    }
+    .logout-btn {
+      padding: 10px 20px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover {
+      background: #c82333;
+    }
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+    }
+    .sidebar {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+    .sidebar h3 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .nav-item {
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #555;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .content-area {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .booking-card {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+    }
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .booking-type {
+      font-weight: 600;
+      font-size: 18px;
+      color: #333;
+    }
+    .booking-status {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .status-confirmed {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .booking-details {
+      color: #666;
+      font-size: 14px;
+    }
+    .booking-details p {
+      margin-bottom: 5px;
+    }
+    .no-bookings {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+    .no-bookings a {
+      color: #667eea;
+      text-decoration: none;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+    .back-home-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+    .back-home-btn:hover {
+      background: #5568d3;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="header">
+      <div class="logo">Event♾️</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">Welcome!</span>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div class="sidebar">
+        <h3>Menu</h3>
+        <div class="nav-item active" data-section="bookings">My Bookings</div>
+        <div class="nav-item" data-section="profile">My Profile</div>
+        <div class="nav-item" onclick="window.location.href='index.html'">Browse Events</div>
+      </div>
+      
+      <div class="content-area">
+        <a href="index.html" class="back-home-btn">← Back to Home</a>
+        
+        <h2 class="section-title" id="sectionTitle">My Bookings</h2>
+        
+        <div id="content">
+          <div class="loading">Loading your bookings...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include API helper -->
+  <script src="assets/js/api.js"></script>
+  
+  <script>
+    // Check authentication
+    if (!isAuthenticated()) {
+      window.location.href = 'login.html';
+    }
+
+    const user = getUser();
+    document.getElementById('userName').textContent = `Welcome, ${user ? user.name : 'User'}!`;
+
+    // Load bookings
+    async function loadBookings() {
+      const contentDiv = document.getElementById('content');
+      
+      try {
+        const result = await API.getMyBookings();
+        
+        if (result.success && result.bookings && result.bookings.length > 0) {
+          let html = '';
+          result.bookings.forEach(booking => {
+            const statusClass = `status-${booking.status}`;
+            const eventType = booking.eventType.replace(/_/g, ' ').toUpperCase();
+            
+            html += `
+              <div class="booking-card">
+                <div class="booking-header">
+                  <span class="booking-type">${eventType}</span>
+                  <span class="booking-status ${statusClass}">${booking.status.toUpperCase()}</span>
+                </div>
+                <div class="booking-details">
+                  <p><strong>Date:</strong> ${new Date(booking.eventDate).toLocaleDateString()}</p>
+                  <p><strong>Guests:</strong> ${booking.guests}</p>
+                  <p><strong>Budget:</strong> ${booking.budget}</p>
+                  ${booking.message ? `<p><strong>Message:</strong> ${booking.message}</p>` : ''}
+                </div>
+              </div>
+            `;
+          });
+          contentDiv.innerHTML = html;
+        } else {
+          contentDiv.innerHTML = `
+            <div class="no-bookings">
+              <p>You haven't made any bookings yet.</p>
+              <p><a href="index.html">Browse our events and make your first booking!</a></p>
+            </div>
+          `;
+        }
+      } catch (error) {
+        contentDiv.innerHTML = `
+          <div class="no-bookings">
+            <p>Unable to load bookings. Please try again later.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Load profile
+    function loadProfile() {
+      const contentDiv = document.getElementById('content');
+      const user = getUser();
+      
+      contentDiv.innerHTML = `
+        <div style="padding: 20px;">
+          <h3 style="margin-bottom: 20px;">My Profile</h3>
+          <p><strong>Name:</strong> ${user ? user.name : 'N/A'}</p>
+          <p><strong>Email:</strong> ${user ? user.email : 'N/A'}</p>
+          <p><strong>Phone:</strong> ${user ? user.phone : 'N/A'}</p>
+          <p><strong>Role:</strong> ${user ? user.role : 'N/A'}</p>
+        </div>
+      `;
+    }
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        
+        const section = this.dataset.section;
+        document.getElementById('sectionTitle').textContent = 
+          section === 'bookings' ? 'My Bookings' : 'My Profile';
+        
+        if (section === 'bookings') {
+          loadBookings();
+        } else {
+          loadProfile();
+        }
+      });
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async function() {
+      await API.logout();
+      window.location.href = 'index.html';
+    });
+
+    // Initial load
+    loadBookings();
+  </script>
+</body>
+</html>
+

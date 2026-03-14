@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Sign Up Form</title>
+  <style>
+    body {
+      background: #eef1f7;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 36px 32px 32px 32px;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.13);
+      width: 340px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .signup-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .signup-header h2 {
+      margin-bottom: 8px;
+      color: #3457d5;
+    }
+    .signup-header p {
+      color: #666;
+      font-size: 15px;
+      margin-top: 0;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      color: #404a60;
+    }
+    .input-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-field input {
+      width: 100%;
+      padding: 10px 36px 10px 30px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 15px;
+      background: #f7f9fa;
+      transition: border .18s;
+    }
+    .input-field input:focus {
+      outline: none;
+      border-color: #3457d5;
+    }
+    .input-field .icon {
+      position: absolute;
+      left: 8px;
+      color: #9ca3af;
+      font-size: 15px;
+    }
+    .input-field .toggle-password {
+      position: absolute;
+      right: 8px;
+      cursor: pointer;
+      color: #9ca3af;
+    }
+    .error-message {
+      color: #d02929;
+      font-size: 12px;
+      margin: 3px 0 0 2px;
+      display: none;
+    }
+    .success-message {
+      color: #2da356;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 15px;
+      display: none;
+    }
+    .signup-btn {
+      background: #2b7cff;
+      color: #fff;
+      width: 100%;
+      padding: 13px 0;
+      border: none;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background .2s;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .signup-btn:hover {
+      background: #195fc7;
+    }
+    .signup-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .login-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .login-link a {
+      color: #2b7cff;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+    .loading {
+      text-align: center;
+      color: #666;
+      margin: 10px 0;
+      display: none;
+    }
+    .alert-message {
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+      display: none;
+    }
+    .alert-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="signup-box">
+      <div class="signup-header">
+        <h2>Create Account</h2>
+        <p>Join us today! Please fill in your information</p>
+      </div>
+      
+      <div id="alertMessage" class="alert-message"></div>
+      <div id="loading" class="loading">Creating account...</div>
+      
+      <form id="signupForm" novalidate>
+        <div class="input-group">
+          <label for="fullName">Full Name</label>
+          <div class="input-field">
+            <i class="fas fa-user icon"></i>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+          </div>
+          <span class="error-message" id="fullNameError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-field">
+            <i class="fas fa-envelope icon"></i>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <div class="input-field">
+            <i class="fas fa-phone icon"></i>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+          </div>
+          <span class="error-message" id="phoneError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="dateOfBirth">Date of Birth</label>
+          <div class="input-field">
+            <i class="fas fa-calendar-alt icon"></i>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+          </div>
+          <span class="error-message" id="dateOfBirthError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-field">
+            <i class="fas fa-lock icon"></i>
+            <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+          </div>
+          <span class="error-message" id="passwordError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-field">
+            <i class="fas fa-lock icon"></i>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+          </div>
+          <span class="error-message" id="confirmPasswordError"></span>
+        </div>
+
+        <div class="input-group">
+          <label class="terms-checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span class="checkbox-checkmark"></span>
+            I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#" class="privacy-link">Privacy Policy</a>
+          </label>
+          <span class="error-message" id="termsError"></span>
+        </div>
+
+        <button type="submit" class="signup-btn" id="submitBtn">
+          <span class="btn-text">Create Account</span>
+        </button>
+
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i>
+          Account created successfully! Redirecting to login...
+        </div>
+      </form>
+      <div class="login-link">
+        <p>Already have an account? <a href="login.html" id="loginLink">Sign in here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include API helper -->
+  <script src="assets/js/api.js"></script>
+  
+  <script>
+    // Show/Hide password toggle logic
+    document.getElementById('togglePassword').onclick = function () {
+      var pwd = document.getElementById('password');
+      pwd.type = pwd.type === "password" ? "text" : "password";
+      this.classList.toggle("fa-eye-slash");
+    };
+    document.getElementById('toggleConfirmPassword').onclick = function () {
+      var cpwd = document.getElementById('confirmPassword');
+      cpwd.type = cpwd.type === "password" ? "text" : "password";
+      this.classList.toggle("fa-eye-slash");
+    };
+
+    // Helper function to show alert
+    function showAlert(message, type) {
+      const alertDiv = document.getElementById('alertMessage');
+      alertDiv.textContent = message;
+      alertDiv.className = 'alert-message alert-' + type;
+      alertDiv.style.display = 'block';
+    }
+
+    // Helper function to hide alert
+    function hideAlert() {
+      document.getElementById('alertMessage').style.display = 'none';
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const dateOfBirth = document.getElementById('dateOfBirth').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const loadingDiv = document.getElementById('loading');
+      const successDiv = document.getElementById('successMessage');
+      
+      // Reset errors
+      hideAlert();
+      document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+      
+      // Validation
+      var valid = true;
+      if (!fullName) {
+        valid = false;
+        document.getElementById('fullNameError').style.display = "block";
+        document.getElementById('fullNameError').innerText = "Full name is required";
+      }
+      if (!email) {
+        valid = false;
+        document.getElementById('emailError').style.display = "block";
+        document.getElementById('emailError').innerText = "Email is required";
+      }
+      if (!phone) {
+        valid = false;
+        document.getElementById('phoneError').style.display = "block";
+        document.getElementById('phoneError').innerText = "Phone number is required";
+      }
+      if (!dateOfBirth) {
+        valid = false;
+        document.getElementById('dateOfBirthError').style.display = "block";
+        document.getElementById('dateOfBirthError').innerText = "Date of birth is required";
+      }
+      if (!password) {
+        valid = false;
+        document.getElementById('passwordError').style.display = "block";
+        document.getElementById('passwordError').innerText = "Password is required";
+      } else if (password.length < 6) {
+        valid = false;
+        document.getElementById('passwordError').style.display = "block";
+        document.getElementById('passwordError').innerText = "Password must be at least 6 characters";
+      }
+      if (!confirmPassword || confirmPassword !== password) {
+        valid = false;
+        document.getElementById('confirmPasswordError').style.display = "block";
+        document.getElementById('confirmPasswordError').innerText = "Passwords do not match";
+      }
+      if (!terms) {
+        valid = false;
+        document.getElementById('termsError').style.display = "block";
+        document.getElementById('termsError').innerText = "You must agree to continue";
+      }
+      
+      if (!valid) {
+        return;
+      }
+      
+      // Disable button and show loading
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').textContent = 'Creating...';
+      loadingDiv.style.display = 'block';
+      
+      try {
+        // Call the registration API
+        const result = await API.register({
+          name: fullName,
+          email: email,
+          phone: phone,
+          dateOfBirth: dateOfBirth,
+          password: password
+        });
+        
+        if (result.success) {
+          successDiv.style.display = 'block';
+          setTimeout(function() {
+            window.location.href = 'login.html';
+          }, 2000);
+        }
+      } catch (error) {
+        showAlert(error.message || 'Registration failed. Please try again.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.btn-text').textContent = 'Create Account';
+      } finally {
+        loadingDiv.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
+

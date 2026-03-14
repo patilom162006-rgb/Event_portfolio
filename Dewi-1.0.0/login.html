@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Management Portal Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: #fff;
+      padding: 32px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      width: 320px;
+    }
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #333;
+    }
+    .login-container form {
+      display: flex;
+      flex-direction: column;
+    }
+    .login-container label {
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: bold;
+    }
+    .login-container input[type="email"],
+    .login-container input[type="password"] {
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .login-container input[type="submit"] {
+      background: #2b7cff;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .login-container input[type="submit"]:hover {
+      background: #195fc7;
+    }
+    .login-container .register-link {
+      text-align: center;
+      margin-top: 16px;
+      color: #2b7cff;
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      cursor: pointer;
+    }
+    .login-container .register-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Event Portal Login</h2>
+    <form id="loginForm" autocomplete="off">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="Enter your email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Enter your password">
+
+      <input type="submit" value="Login">
+    </form>
+    <a class="register-link" href="sign.html">New user? Create an account</a>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+      
+      // Get registered credentials from localStorage
+      var registeredEmail = localStorage.getItem('registeredEmail');
+      var registeredPassword = localStorage.getItem('registeredPassword');
+      
+      if (
+        (email === "patilom162006@gmail.com" && password === "Patil@123") ||
+        (email === registeredEmail && password === registeredPassword && registeredEmail && registeredPassword)
+      ) {
+        window.location.href = "its.html";
+      } else {
+        alert("Invalid email or password.\nOnly correct credentials will allow access.");
+      }
+    });
+  </script>
+</body>
+</html>
